@@ -1,0 +1,79 @@
+[sta]
+lag_start  = -1
+lag_end    = 1
+dt         = 0.01
+center     = true
+min_spikes = 100
+
+[unit_processor]
+# These parameters determine how a Unit Processor Instance converts experimental data into the binned RFAnalysis framework
+# Processing
+dt = 0.01  # seconds
+light_probability = 0.08  # default light_probability assumed when average coverage cannot be calculated from data
+save_plots = false  # whether the RFAnalysis instances called within a unit processor should save their own plots
+max_per_row = 5  # display settings for the RFAnalysis plots
+export_enabled = true  # if true, saves the calculated STAs
+
+# Behaviour
+center = true  # STA centering
+plotting = false
+
+# Filter criteria
+min_spikes_in_window = 100
+
+# Trimming Parameters
+trim_window_mins = 60
+trim_ends = "both" # which end do you want; "first", "last", or "both"?
+
+# Paths
+h5_dir = "exp_data/h5_correlated"  # spike-data (usually something with spikes_only)
+led_dir = "exp_data/led_correlated"  # directory of synced .npz led data
+export_dir = "export"  # where the numerical STA values should be saved
+plot_dir = "plots"  # used for all plots during unit_processor
+log_dir = "logs"
+
+
+# RF Extras
+fraction_spikes = 1.0
+
+
+# ── Wird von RFAnalysis intern gebraucht ──────────────────────────────────────
+[st_calculation]
+start = -5    # muss gleich wie sta.lag_start sein
+end   = 1     # muss gleich wie sta.lag_end sein
+
+[st_plotting]
+top_n       = 3
+plot_folder = "./plots"
+
+# ── Rest wie gehabt ───────────────────────────────────────────────────────────
+[electrode_grid]
+n_rows = 8
+n_cols = 8
+
+[sensitivity_backup]
+sta_threshold      = 1
+second_peak_ratio  = 0.5
+top_n_leds         = 5
+gaussian_sigma_mm  = 2.0
+on_skip_start_s    = 0.00
+on_skip_end_s      = 0.00
+on_min_duration_s  = 0.001
+off_offset_start_s = 0.000
+
+[sensitivity]
+sta_threshold      = 0.6
+second_peak_ratio  = 0.5
+
+# Für clear Units: wie viele LEDs um den Peak herum zeigen?
+neighborhood_radius = 4     # LEDs im Umkreis von 2 um den Peak
+
+# Für unclear Units: wie viele top-Z-Score LEDs nehmen?
+top_n_leds_unclear = 4      # top 4 LEDs nach STA Z-Score
+gaussian_sigma = 2.0
+
+# Für Sensitivitätsberechnung
+on_skip_start_s    = 0.01
+on_skip_end_s      = 0.01
+on_min_duration_s  = 0.001
+off_offset_start_s = 0.000
